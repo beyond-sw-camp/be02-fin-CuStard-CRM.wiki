@@ -38,8 +38,92 @@
 
 ### 2.1. Commit Message
 
+
+[제목 타입] 리스트 
+ 
+Feat        : 기능 (새로운 기능)  
+Fix         : 버그 (버그 수정)  
+Refactor    : 리팩토링  
+Design      : CSS 등 사용자 UI 디자인 변경  
+Comment     : 필요한 주석 추가 및 변경  
+Style       : 스타일 (코드 형식, 세미콜론 추가: 비즈니스 로직에 변경 없음)  
+Docs        : 문서 수정 (문서 추가, 수정, 삭제, README)  
+Test        : 테스트 (테스트 코드 추가, 수정, 삭제: 비즈니스 로직에 변경 없음)  
+Chore       : 기타 변경사항 (빌드 스크립트 수정, assets, 패키지 매니저 등)  
+Init        : 초기 생성  
+Rename      : 파일 혹은 폴더명을 수정하거나 옮기는 작업만 한 경우  
+Remove      : 파일을 삭제하는 작업만 수행한 경우  
+
+제목 끝에 마침표(.) 금지  
+제목과 본문을 한 줄 띄워 분리하기  
+본문은 "어떻게" 보다 "무엇을", "왜"를 설명한다.  
+본문에 여러줄의 메시지를 작성할 땐 "-"로 구분  
+
+   <꼬리말>  
+   필수가 아닌 optioanl  
+   Fixes        :이슈 수정중 (아직 해결되지 않은 경우)  
+   Resolves     : 이슈 해결했을 때 사용  
+   Ref          : 참고할 이슈가 있을 때 사용  
+   Related to   : 해당 커밋에 관련된 이슈번호 (아직 해결되지 않은 경우)  
+   ex) Fixes: #47 Related to: #32, #21  
+
 ### 2.2. Branch naming
+
+* 기본적으로 모든 브렌치에 backend 혹은 frontend를 붙인다.
+
+예를 들어 backend 기능을 개발할 경우
+
+backend/feature/이름
+
+frontend 기능을 개발할 경우
+
+frontend/feature/이름 
+
+을 기준으로 브렌치 명을 작성한다.
+
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/1dec2ef2-6c8e-49a8-ac5a-3a1cf90caa08>
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/fe1fcf51-7dc1-49d8-a6e6-ad115a9ff404>
 
 ## 3. Code Convention
 
-### 3.1. common class
+* 코드 컨벤션 같은 경우는 하나의 프로젝트에 개발자가 여러 명이므로 코드 스타일이 다를 수 밖에 없습니다. 이를 최대한으로 표준화함으로써 리팩토링과 같은 코드 수정을 생산성 있게 하기 위해 코드 컨벤션을 적용하게 되었습니다.
+* 우리 팀이 적용한 코드 컨벤션은 다음과 같습니다.
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/71b4d632-a807-4f99-bcce-6dc970193891>
+
+### 3.1.1. BaseResponse
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/2a650d30-95ce-4450-8bb7-5e6ed711de90>
+
+1. true, false - 성공 실패를 확실하게 알려주며 이에 따른 상황을 대응을 표준화하여 생산성을 높일 수 있었습니다.
+
+2. errorcode - 에러코드를 약속함으로써 이 에러코드가 발생하였을 때 대응을 표준화 하여 생산성을 높일 수 있었습니다.
+
+3. message - 에러코드에 따른 메세지를 출력하여 실제 사용자가 어떤 에러가 발생하였는지 알 수 있도록 하여 소프트웨어의 완성도를 높혔습니다.
+
+4. result - 결과 양식을 통일하여 backend와 frontend간의 통신을 용이하게 하여 생산성을 높일 수 있었습니다.
+
+### 3.1.2. ErrorCode
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/9c65d7f4-da02-4f2f-af04-0b5a7e19ef0a>
+
+* 에러코드를 정의함으로써 해당 에러가 발생했을 때 빠른 대응을 할 수 있도록 약속하였습니다.
+
+### 3.1.3. BaseTimeEntity
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/b7c4f522-ce02-439e-84a3-84c06000f3c1>
+
+* BaseEntity를 정의함으로써 고객 관리 데이터가 발생 했을 때 생성, 수정 일시를 저장할 수 있게 되었습니다.
+* 이를 통해 고객 데이터 관리를 더욱 긴밀하게 하여 고객 맞춤 서비스를 제공할 수 있게 되었습니다.
+
+### 3.1.4. BaseException
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/7887c0ff-145c-4339-8706-589e02674dc6>
+
+* 예외 처리의 최상위 계층인 Exception을 상속받으면서 이번 프로젝트에서 만든 예외처리와 함께 사용할 수 있도록 만들었습니다.
+
+* 이를 통해 예외 처리를 효율적으로 다룰 수 있도록 하여 소프트웨어의 완성도를 높혔습니다.
+
+### 3.1.5. GlobalExceptionHandler
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/75b85e56-3e65-4aff-b89c-5e327ea95539>
+
+* 공통 예외 처리를 하기 전에는 컨트롤러와 서비스의 역할에 비교적 집중할 수 없는 코드를 작성했었습니다.
+
+* 공통 예외 처리를 한 곳에 모아서 처리함으로써 서비스에서 비즈니스 로직에 집중할 수 있도록 하였습니다.
+
+* 또한 컨트롤러에서는 비즈니스 로직을 위임하는 코드만을 작성할 수 있도록 하였습니다.
