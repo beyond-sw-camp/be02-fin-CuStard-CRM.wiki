@@ -84,13 +84,21 @@ frontend/feature/이름
 <img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/1dec2ef2-6c8e-49a8-ac5a-3a1cf90caa08>
 <img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/fe1fcf51-7dc1-49d8-a6e6-ad115a9ff404>
 
+### 2.3. Branch Strategy
+
+<img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/7d8c62c7-6d60-4cf1-9f46-fb1e5d44227a>
+
+* 우리 팀의 경우 develop 브렌치를 생성한 후 develop 에서 기능을 개발할 때 feature 브렌치를 생성하여 기능을 개발한다.
+* develop 브렌치에서 일정 기능 개발이 완료되면 모두의 리뷰를 통해 main 브랜치로 release한다.
+* main 브렌치에서 기능 개발하는 것은 hotfix를 제외하고는 금지한다.
+
 ## 3. Code Convention
 
 * 코드 컨벤션 같은 경우는 하나의 프로젝트에 개발자가 여러 명이므로 코드 스타일이 다를 수 밖에 없습니다. 이를 최대한으로 표준화함으로써 리팩토링과 같은 코드 수정을 생산성 있게 하기 위해 코드 컨벤션을 적용하게 되었습니다.
 * 우리 팀이 적용한 코드 컨벤션은 다음과 같습니다.
 <img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/71b4d632-a807-4f99-bcce-6dc970193891>
 
-### 3.1.1. BaseResponse
+### 3.1. BaseResponse
 <img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/2a650d30-95ce-4450-8bb7-5e6ed711de90>
 
 1. true, false - 성공 실패를 확실하게 알려주며 이에 따른 상황을 대응을 표준화하여 생산성을 높일 수 있었습니다.
@@ -101,25 +109,25 @@ frontend/feature/이름
 
 4. result - 결과 양식을 통일하여 backend와 frontend간의 통신을 용이하게 하여 생산성을 높일 수 있었습니다.
 
-### 3.1.2. ErrorCode
+### 3.2. ErrorCode
 <img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/9c65d7f4-da02-4f2f-af04-0b5a7e19ef0a>
 
 * 에러코드를 정의함으로써 해당 에러가 발생했을 때 빠른 대응을 할 수 있도록 약속하였습니다.
 
-### 3.1.3. BaseTimeEntity
+### 3.3. BaseTimeEntity
 <img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/b7c4f522-ce02-439e-84a3-84c06000f3c1>
 
 * BaseEntity를 정의함으로써 고객 관리 데이터가 발생 했을 때 생성, 수정 일시를 저장할 수 있게 되었습니다.
 * 이를 통해 고객 데이터 관리를 더욱 긴밀하게 하여 고객 맞춤 서비스를 제공할 수 있게 되었습니다.
 
-### 3.1.4. BaseException
+### 3.4. BaseException
 <img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/7887c0ff-145c-4339-8706-589e02674dc6>
 
 * 예외 처리의 최상위 계층인 Exception을 상속받으면서 이번 프로젝트에서 만든 예외처리와 함께 사용할 수 있도록 만들었습니다.
 
 * 이를 통해 예외 처리를 효율적으로 다룰 수 있도록 하여 소프트웨어의 완성도를 높혔습니다.
 
-### 3.1.5. GlobalExceptionHandler
+### 3.5. GlobalExceptionHandler
 <img src=https://github.com/beyond-sw-camp/be02-fin-CuStard-CRM/assets/58664027/75b85e56-3e65-4aff-b89c-5e327ea95539>
 
 * 공통 예외 처리를 하기 전에는 컨트롤러와 서비스의 역할에 비교적 집중할 수 없는 코드를 작성했었습니다.
