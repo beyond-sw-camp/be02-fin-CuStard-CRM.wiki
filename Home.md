@@ -1,8 +1,13 @@
-Project Information
-[프로젝트 정보 바로가기]()
+[CI/CD 파이프라인]()
 
-Issue Posting
-[Issue Posting 바로가기](https://github.com/beyond-sw-camp/be02-fin-LAT32T-SSM/wiki/Issue-Posting)
+[Develop Culture]()
 
-Test Result
-[단위 테스트 결과 바로가기](https://github.com/beyond-sw-camp/be02-fin-LAT32T-SSM/wiki/Test--Result)
+[개발 일지]()
+
+[소프트웨어 아키텍쳐]()
+
+[시스템 아키텍쳐]()
+
+[단위 테스트 결과]()
+
+[통합 테스트 결과]()
